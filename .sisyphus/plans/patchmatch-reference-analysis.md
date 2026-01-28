@@ -185,7 +185,7 @@ Inventory & Template → Local Evidence Harvest → External Survey → Draft Do
 
 > Each TODO includes implementation + verification in one step.
 
-- [ ] 1. **Inventory existing analysis patterns and establish doc template**
+- [x] 1. **Inventory existing analysis patterns and establish doc template**
 
   **What to do**:
   - Check if `references/analysis/` already exists and has any templates/conventions.
@@ -218,7 +218,7 @@ Inventory & Template → Local Evidence Harvest → External Survey → Draft Do
 
   **Commit**: NO
 
-- [ ] 2. **Harvest local evidence: opencode + oh-my-opencode**
+- [x] 2. **Harvest local evidence: opencode + oh-my-opencode**
 
   **What to do**:
   - Read relevant docs and record file/line citations for each aspect doc.
@@ -252,7 +252,7 @@ Inventory & Template → Local Evidence Harvest → External Survey → Draft Do
 
   **Commit**: NO
 
-- [ ] 3. **Harvest local evidence: Beads core + docs**
+- [x] 3. **Harvest local evidence: Beads core + docs**
 
   **What to do**:
   - Read Beads docs and core code to gather line references for architecture, state, sync, locking, error handling, observability, testing, config, security, and performance.
@@ -291,7 +291,7 @@ Inventory & Template → Local Evidence Harvest → External Survey → Draft Do
 
   **Commit**: NO
 
-- [ ] 4. **Harvest local evidence: Beads MCP (context management, daemon, tooling)**
+- [x] 4. **Harvest local evidence: Beads MCP (context management, daemon, tooling)**
 
   **What to do**:
   - Read beads-mcp docs and code for context scoping, set_context enforcement, daemon lifecycle, health checks, and tool wiring.
@@ -319,7 +319,7 @@ Inventory & Template → Local Evidence Harvest → External Survey → Draft Do
 
   **Commit**: NO
 
-- [ ] 5. **Compile external survey deliverable + map citations**
+- [x] 5. **Compile external survey deliverable + map citations**
 
   **What to do**:
   - Create `references/analysis/external-survey.md` listing all external sources with access dates.
