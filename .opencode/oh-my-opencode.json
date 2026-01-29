@@ -1,0 +1,8 @@
+{
+  "lsp": {
+    "remark": {
+      "command": ["remark-language-server", "--stdio"],
+      "extensions": [".md"]
+    }
+  }
+}

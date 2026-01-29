@@ -1,0 +1,44 @@
+# Binaries
+/vc
+cmd/vc/vc
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Test binaries
+*.test
+*.out
+
+# Go workspace file
+go.work
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# VC runtime
+.vc/
+*.db
+*.db-shm
+*.db-wal
+.sandboxes/
+
+# Logs
+*.log
+logs/
+.beads/daemon.pid
+.beads/daemon.lock
+.beads/.exclusive-lock
+.beads/cost_state.json
+.beads/beads.*
+.beads/*.sock*
+.envrc
+bd
