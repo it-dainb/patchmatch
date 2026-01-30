@@ -1,0 +1,39 @@
+{
+  "name": "patchmatch",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Agentic patch orchestration system",
+  "main": "dist/daemon.js",
+  "bin": {
+    "patchmatch": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint src --ext .ts"
+  },
+  "keywords": ["mcp", "orchestration", "agents"],
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.25.3",
+    "zod": "4.3.6",
+    "better-sqlite3": "12.6.2",
+    "ink": "^5.0.1",
+    "ink-testing-library": "4.0.0",
+    "react": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.11",
+    "@types/node": "^22.10.5",
+    "@types/react": "^18.3.18",
+    "@typescript-eslint/eslint-plugin": "^8.19.1",
+    "@typescript-eslint/parser": "^8.19.1",
+    "eslint": "^9.18.0",
+    "typescript": "^5.7.3",
+    "vitest": "^2.1.8"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

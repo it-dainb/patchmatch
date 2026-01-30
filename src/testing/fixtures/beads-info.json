@@ -1,0 +1,10 @@
+{
+  "workspace": "/storages/research/patchmatch",
+  "team": "default",
+  "agent_id": "agent-123",
+  "issues": {
+    "total": 5,
+    "open": 3,
+    "closed": 2
+  }
+}

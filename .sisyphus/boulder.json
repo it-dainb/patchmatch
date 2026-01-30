@@ -1,1 +1,8 @@
-{"active_plan": null, "completed_plan": "/storages/research/patchmatch/.sisyphus/plans/patchmatch-architecture.md", "completed_at": "2026-01-30T06:29:55.726Z", "session_ids": ["ses_3f273df3effey1Uom8yIK5KvgJ", "7FV64iKb4kWGOrEmu8syqz"], "plan_name": "patchmatch-architecture", "status": "completed"}
+{
+  "active_plan": "/storages/research/patchmatch/.sisyphus/plans/patchmatch-llm-integration.md",
+  "started_at": "2026-01-30T16:29:00.244Z",
+  "session_ids": [
+    "ses_3f0437635ffe0y7dvq63sST3oq"
+  ],
+  "plan_name": "patchmatch-llm-integration"
+}

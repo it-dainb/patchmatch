@@ -1,0 +1,20 @@
+{
+  "requestId": "req-001-sample",
+  "goal": "Add dark mode toggle to settings page",
+  "constraints": [
+    "Must preserve existing light theme as default",
+    "Theme preference must persist across sessions",
+    "No external CSS framework dependencies"
+  ],
+  "subsystems": [
+    "frontend/components/settings",
+    "frontend/theme",
+    "storage/preferences"
+  ],
+  "acceptance": [
+    "Toggle switches between light and dark themes",
+    "Theme preference saved to localStorage",
+    "All components properly styled in both themes",
+    "No visual glitches during theme transition"
+  ]
+}

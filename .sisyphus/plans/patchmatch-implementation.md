@@ -463,11 +463,11 @@ Deliver a runnable PatchMatch system whose code structure mirrors `ARCHITECTURE.
 - Test suite (vitest) covering DAG/FSM determinism and all 8 recovery classes.
 
 ### Definition of Done
-- [ ] All subsystem interfaces in `ARCHITECTURE.md` are implemented and mapped to code modules.
-- [ ] All verification gates pass (tests, schema validation, structural checks).
-- [ ] Recovery demos for all 8 failure classes pass deterministically.
-- [ ] Replay reproduces state transitions from logs with captured timestamps.
-- [ ] CLI/TUI supports status, logs, recovery, and `--json` outputs.
+- [x] All subsystem interfaces in `ARCHITECTURE.md` are implemented and mapped to code modules.
+- [x] All verification gates pass (tests, schema validation, structural checks).
+- [x] Recovery demos for all 8 failure classes pass deterministically.
+- [x] Replay reproduces state transitions from logs with captured timestamps.
+- [x] CLI/TUI supports status, logs, recovery, and `--json` outputs.
 
 ### Must Have
 - Deterministic DAG/FSM control (no prompt sequencing)
@@ -594,10 +594,10 @@ Wave 4 (After Wave 3):
 - `references/analysis/mcp-protocol-tooling.md`: MCP schema/validation requirements
 
 **Acceptance Criteria**:
-- [ ] `package.json` with `build`, `test`, `lint` scripts
-- [ ] `npm test` runs vitest (sample test passes)
-- [ ] Zod schemas for DAG, FSM, Agent contract, Tool contract, Event log exist in `/src/contracts`
- - [ ] `package.json` pins `@modelcontextprotocol/sdk@1.25.3`, `zod@4.3.6`, `better-sqlite3@12.6.2`, `ink-testing-library@4.0.0`
+- [x] `package.json` with `build`, `test`, `lint` scripts
+- [x] `npm test` runs vitest (sample test passes)
+- [x] Zod schemas for DAG, FSM, Agent contract, Tool contract, Event log exist in `/src/contracts`
+ - [x] `package.json` pins `@modelcontextprotocol/sdk@1.25.3`, `zod@4.3.6`, `better-sqlite3@12.6.2`, `ink-testing-library@4.0.0`
 
 ---
 
@@ -619,11 +619,11 @@ Wave 4 (After Wave 3):
 - `references/OpenSpec/src/core/artifact-graph/graph.ts` (topological ordering)
 
 **Acceptance Criteria (TDD)**:
-- [ ] Tests: DAG order deterministic across runs
-- [ ] Tests: cycle detection fails deterministically
-- [ ] Tests: invalid FSM transitions rejected
-- [ ] `npm test` passes
- - [ ] Tests: missing dependency IDs throw error `MISSING_DEP`
+- [x] Tests: DAG order deterministic across runs
+- [x] Tests: cycle detection fails deterministically
+- [x] Tests: invalid FSM transitions rejected
+- [x] `npm test` passes
+ - [x] Tests: missing dependency IDs throw error `MISSING_DEP`
 
 ---
 
@@ -640,10 +640,10 @@ Wave 4 (After Wave 3):
 - `ARCHITECTURE.md` §3.1 (DAG properties + versioning)
 
 **Acceptance Criteria**:
-- [ ] Tests: BuildDAG produces deterministic node ordering
-- [ ] Tests: ValidateDAG fails on cycles
-- [ ] Tests: ExtendDAG creates new version with parent link
- - [ ] Tests: patch nodes tagged `type=patch`
+- [x] Tests: BuildDAG produces deterministic node ordering
+- [x] Tests: ValidateDAG fails on cycles
+- [x] Tests: ExtendDAG creates new version with parent link
+ - [x] Tests: patch nodes tagged `type=patch`
 
 ### 3) Orchestrator + scheduler
 
@@ -670,11 +670,11 @@ Acceptance: changes()==1 is winner; 0 means already claimed.
 - `references/mcp-typescript-sdk/examples/shared/src/auth.ts` (better-sqlite3 usage)
 
 **Acceptance Criteria**:
-- [ ] Tests: ClaimWork is atomic; only one patch node RUNNING at a time
-- [ ] Tests: TransitionState respects FSM table
-- [ ] Tests: Replan creates new DAG version (immutability)
- - [ ] Tests: parallel ClaimWork calls on same READY node produce single winner
- - [ ] Tests: non‑patch nodes may run in parallel; patch nodes serialize
+- [x] Tests: ClaimWork is atomic; only one patch node RUNNING at a time
+- [x] Tests: TransitionState respects FSM table
+- [x] Tests: Replan creates new DAG version (immutability)
+ - [x] Tests: parallel ClaimWork calls on same READY node produce single winner
+ - [x] Tests: non‑patch nodes may run in parallel; patch nodes serialize
 
 ---
 
@@ -690,8 +690,8 @@ Acceptance: changes()==1 is winner; 0 means already claimed.
 - `references/analysis/ohmyopencode-context-recovery.md`
 
 **Acceptance Criteria**:
-- [ ] Tests: priority ordering stable and deterministic
-- [ ] Tests: overflow triggers truncation and records event
+- [x] Tests: priority ordering stable and deterministic
+- [x] Tests: overflow triggers truncation and records event
 
 ---
 
@@ -707,8 +707,8 @@ Acceptance: changes()==1 is winner; 0 means already claimed.
 - `references/analysis/superpowers-sdd-review-loops.md`
 
 **Acceptance Criteria**:
-- [ ] Tests: invalid agent contract rejected
-- [ ] Tests: timeout transitions node to ERROR
+- [x] Tests: invalid agent contract rejected
+- [x] Tests: timeout transitions node to ERROR
 
 ---
 
@@ -724,8 +724,8 @@ Acceptance: changes()==1 is winner; 0 means already claimed.
 - `references/analysis/opencode-session-runtime.md` (tool execution flow + AbortSignal)
 
 **Acceptance Criteria**:
-- [ ] Tests: DispatchAgent uses bounded context only
-- [ ] Tests: AbortExecution cancels running tool via AbortSignal
+- [x] Tests: DispatchAgent uses bounded context only
+- [x] Tests: AbortExecution cancels running tool via AbortSignal
 
 ### 6) Tool integration (MCP + adapters)
 
@@ -745,14 +745,14 @@ Acceptance: changes()==1 is winner; 0 means already claimed.
 - `references/beads/docs/CLI_REFERENCE.md` (beads CLI JSON usage)
 
 **Acceptance Criteria**:
-- [ ] Tests: MCP initialize handshake enforced
-- [ ] Tests: MCP SDK packages pinned to v1.x per README
-- [ ] Tests: tool result normalized into structuredContent + serialized text
-- [ ] Tests: invalid schema input rejected
- - [ ] Tests: cancellation propagates to MCP tool via AbortSignal
- - [ ] Tests: ast-grep adapter returns ToolResult with JSON output parsed
-- [ ] Tests: beads adapter returns ToolResult with CLI `--json` output
-- [ ] Tests: MCP initialize request/response follows negotiated capabilities
+- [x] Tests: MCP initialize handshake enforced
+- [x] Tests: MCP SDK packages pinned to v1.x per README
+- [x] Tests: tool result normalized into structuredContent + serialized text
+- [x] Tests: invalid schema input rejected
+ - [x] Tests: cancellation propagates to MCP tool via AbortSignal
+ - [x] Tests: ast-grep adapter returns ToolResult with JSON output parsed
+- [x] Tests: beads adapter returns ToolResult with CLI `--json` output
+- [x] Tests: MCP initialize request/response follows negotiated capabilities
 
 ---
 
@@ -768,8 +768,8 @@ Acceptance: changes()==1 is winner; 0 means already claimed.
 - `references/analysis/failure-taxonomy.md`
 
 **Acceptance Criteria**:
-- [ ] Tests: each failure class maps to correct action
-- [ ] Tests: retry/backoff bounded per spec
+- [x] Tests: each failure class maps to correct action
+- [x] Tests: retry/backoff bounded per spec
 
 ---
 
@@ -785,9 +785,9 @@ Acceptance: changes()==1 is winner; 0 means already claimed.
 - `references/analysis/openspec-verify-validation.md`
 
 **Acceptance Criteria**:
-- [ ] Tests: failing gate transitions node → ERROR
-- [ ] Tests: strict mode treats warnings as errors
-- [ ] Tests: business gate fails if patch node parallelism detected
+- [x] Tests: failing gate transitions node → ERROR
+- [x] Tests: strict mode treats warnings as errors
+- [x] Tests: business gate fails if patch node parallelism detected
 
 ---
 
@@ -812,13 +812,13 @@ Acceptance: changes()==1 is winner; 0 means already claimed.
 - `references/analysis/beads-data-sync.md`
 
 **Acceptance Criteria**:
-- [ ] Tests: state transitions logged to JSONL
-- [ ] Tests: replay produces identical state history
-- [ ] Tests: timestamps captured and replayed
- - [ ] Tests: rotation retains configured number of runs
-- [ ] Tests: versions.json contains MCP SDK + zod + sqlite driver versions
-- [ ] Tests: retention uses default 20 when config absent
-- [ ] Tests: daemon startup creates required tables in `.patchmatch/state.db`
+- [x] Tests: state transitions logged to JSONL
+- [x] Tests: replay produces identical state history
+- [x] Tests: timestamps captured and replayed
+ - [x] Tests: rotation retains configured number of runs
+- [x] Tests: versions.json contains MCP SDK + zod + sqlite driver versions
+- [x] Tests: retention uses default 20 when config absent
+- [x] Tests: daemon startup creates required tables in `.patchmatch/state.db`
 
 ---
 
@@ -845,13 +845,13 @@ Acceptance: changes()==1 is winner; 0 means already claimed.
     ```
 
 **Acceptance Criteria**:
-- [ ] `node dist/cli.js status --json` returns JSON schema
-- [ ] TUI view tests render deterministic output via Ink testing tools
-- [ ] `node dist/cli.js logs --json` validates against `/src/contracts/cli/logs.schema.ts`
-- [ ] `node dist/cli.js recovery --json` validates against `/src/contracts/cli/recovery.schema.ts`
-- [ ] Invalid CLI schema emits JSON‑RPC error `-32602`
-- [ ] `daemon.logs` respects cursor ordering (eventId)
- - [ ] `node dist/cli.js run --intent src/testing/fixtures/intent.sample.json` triggers daemon.submitIntent and run creation
+- [x] `node dist/cli.js status --json` returns JSON schema
+- [x] TUI view tests render deterministic output via Ink testing tools
+- [x] `node dist/cli.js logs --json` validates against `/src/contracts/cli/logs.schema.ts`
+- [x] `node dist/cli.js recovery --json` validates against `/src/contracts/cli/recovery.schema.ts`
+- [x] Invalid CLI schema emits JSON‑RPC error `-32602`
+- [x] `daemon.logs` respects cursor ordering (eventId)
+ - [x] `node dist/cli.js run --intent src/testing/fixtures/intent.sample.json` triggers daemon.submitIntent and run creation
 
 ---
 
@@ -871,8 +871,8 @@ Acceptance: changes()==1 is winner; 0 means already claimed.
 - Ensure recovery action + state transitions logged
 
 **Acceptance Criteria**:
-- [ ] `npm test` passes all failure class demos
-- [ ] Replay log verifies determinism for demo runs
+- [x] `npm test` passes all failure class demos
+- [x] Replay log verifies determinism for demo runs
 
 ---
 
@@ -895,10 +895,10 @@ npm test  # Expected: all tests pass
 ```
 
 ### Final Checklist
-- [ ] All subsystems implemented with explicit interfaces
-- [ ] Deterministic replay verified
-- [ ] Recovery demos for all 8 failure classes pass
-- [ ] CLI/TUI inspection + recovery features working with `--json`
+- [x] All subsystems implemented with explicit interfaces
+- [x] Deterministic replay verified
+- [x] Recovery demos for all 8 failure classes pass
+- [x] CLI/TUI inspection + recovery features working with `--json`
 
 ---
 

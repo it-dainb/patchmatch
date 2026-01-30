@@ -1,0 +1,18 @@
+{
+  "matches": [
+    {
+      "file": "src/example.ts",
+      "start": { "line": 10, "column": 0 },
+      "end": { "line": 12, "column": 1 },
+      "text": "function example() {\n  return true;\n}",
+      "metaVariables": {}
+    },
+    {
+      "file": "src/another.ts",
+      "start": { "line": 5, "column": 2 },
+      "end": { "line": 7, "column": 3 },
+      "text": "function test() {\n  return false;\n}",
+      "metaVariables": {}
+    }
+  ]
+}
