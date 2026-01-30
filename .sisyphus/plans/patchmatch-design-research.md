@@ -246,7 +246,7 @@ Critical Path: Task 1 → Task 2 → Task 4 → Task 7
 > **Note:** Freeze subsystem inventory early and list any additions under “Deferred/Out‑of‑Scope.”
 > Use analysis docs as binding evidence; external URLs inline; keep external citations conservative (≤30% of total).
 
-- [ ] 1. Freeze subsystem inventory & create DESIGN_RESEARCH.md skeleton
+- [x] 1. Freeze subsystem inventory & create DESIGN_RESEARCH.md skeleton
 
   **What to do**:
   - Declare the **authoritative subsystem inventory** (verbatim list below) as the **user‑listed subsystems**, and add a “Deferred/Out‑of‑Scope” appendix for any extras. **Do not cite any external list.**
@@ -327,7 +327,7 @@ Critical Path: Task 1 → Task 2 → Task 4 → Task 7
   - “User Request Source” note is present with the draft path reference.
   - Glossary definitions included verbatim in DESIGN_RESEARCH.md.
 
-- [ ] 2. Catalog candidate architectures per subsystem (breadth‑first)
+- [x] 2. Catalog candidate architectures per subsystem (breadth‑first)
 
   **What to do**:
   - For each subsystem in the authoritative list (exact list in Task 1), list multiple candidates. Do not add/remove subsystems.
@@ -386,7 +386,7 @@ Critical Path: Task 1 → Task 2 → Task 4 → Task 7
   - Each subsystem section includes at least one analysis‑doc citation.
   - Each subsystem section cites at least one source from the Subsystem → Evidence Map.
 
-- [ ] 3. Comparative analysis of architectural tensions
+- [x] 3. Comparative analysis of architectural tensions
 
   **What to do**:
   - Create cross‑cutting comparisons: FSM vs DAG vs event‑driven; push vs pull context; optimistic vs defensive execution; centralized vs hierarchical orchestration; static vs parametric workflows.
@@ -433,7 +433,7 @@ Critical Path: Task 1 → Task 2 → Task 4 → Task 7
   - Tension section explicitly covers all five required comparisons.
   - Each comparison includes at least one analysis citation.
 
-- [ ] 4. Build failure–architecture interaction matrix
+- [x] 4. Build failure–architecture interaction matrix
 
   **What to do**:
   - Use failure taxonomy categories as matrix columns.
@@ -481,7 +481,7 @@ Critical Path: Task 1 → Task 2 → Task 4 → Task 7
   - Decision Criteria appear verbatim in the matrix section.
 
 
-- [ ] 5. Identify anti‑patterns and rejected designs
+- [x] 5. Identify anti‑patterns and rejected designs
 
   **What to do**:
   - Enumerate latent anti‑patterns (prompt‑sequencing, agent‑driven control flow, unbounded context, tool calls without validation, recovery by model judgment).
@@ -511,7 +511,7 @@ Critical Path: Task 1 → Task 2 → Task 4 → Task 7
   - Rejected designs section includes explicit anti‑pattern linkage.
   - Each rejection cites analysis evidence.
 
-- [ ] 6. Inventory integration opportunities with existing tools
+- [x] 6. Inventory integration opportunities with existing tools
 
   **What to do**:
   - Map subsystems to existing tools: beads (state sync/repair), ast‑grep (structural analysis), MCP tools (capability discovery/validation), TUI frameworks (Bubbletea/OpenTUI/etc.).
@@ -542,7 +542,7 @@ Critical Path: Task 1 → Task 2 → Task 4 → Task 7
   - Tool integration list includes beads, ast‑grep, MCP, and TUI frameworks.
   - Each mapping includes rationale and citations.
 
-- [ ] 7. Unresolved design tensions & final coherence pass
+- [x] 7. Unresolved design tensions & final coherence pass
 
   **What to do**:
   - Add unresolved tensions for Phase 2 (e.g., determinism vs flexibility, centralized vs distributed orchestration, context push vs pull).
