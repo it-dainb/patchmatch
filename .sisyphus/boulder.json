@@ -1,8 +1,10 @@
 {
-  "active_plan": "/storages/research/patchmatch/.sisyphus/plans/patchmatch-references-analysis.md",
-  "started_at": "2026-01-29T06:41:54.212Z",
+  "active_plan": "/storages/research/patchmatch/.sisyphus/plans/patchmatch-design-research.md",
+  "started_at": "2026-01-30T03:05:37.553Z",
+  "completed_at": "2026-01-30T03:17:30.000Z",
   "session_ids": [
-    "ses_3f783544bffeKEjB6y67NkdTC9"
+    "ses_3f322f9fcffelJG5TKJDcwKNFf"
   ],
-  "plan_name": "patchmatch-references-analysis"
+  "plan_name": "patchmatch-design-research",
+  "status": "completed"
 }

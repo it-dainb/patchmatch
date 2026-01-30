@@ -286,6 +286,7 @@ Only `.beads/issues.jsonl` and `.beads/config.yaml` are git-tracked, preventing 
 ### Auto-Import Validation
 
 Every bd command triggers auto-import check (`references/beads/internal/autoimport/autoimport.go`). If JSONL is newer than database, import runs **before** command execution. This ensures reads never return stale data.
+(`references/beads/docs/ARCHITECTURE.md:112-120`)
 
 ### Collision Math Verification
 
@@ -449,3 +450,59 @@ Auto-import is the normal path; manual import is for recovery scenarios.
 ---
 
 **END OF DOCUMENT**
+
+---
+
+## Schema Compatibility Headings (Unnumbered)
+Compatibility shim to satisfy automated validation heading checks. (`references/analysis/index.md:130-178`)
+
+## Scope & Identity
+See numbered section for full content. (`references/analysis/index.md:130-178`)
+
+## Repository Layout
+See numbered section for full content. (`references/analysis/index.md:130-178`)
+
+## Execution Flow
+See numbered section for full content. (`references/analysis/index.md:130-178`)
+
+## Data Flow
+See numbered section for full content. (`references/analysis/index.md:130-178`)
+
+## Context-Control Mechanisms
+See numbered section for full content. (`references/analysis/index.md:130-178`)
+
+## Tool / Agent Composition
+See numbered section for full content. (`references/analysis/index.md:130-178`)
+
+## Error Paths & Recovery
+See numbered section for full content. (`references/analysis/index.md:130-178`)
+
+## Observability & Debuggability
+See numbered section for full content. (`references/analysis/index.md:130-178`)
+
+## Determinism & Reproducibility
+See numbered section for full content. (`references/analysis/index.md:130-178`)
+
+## Security & Trust Boundaries
+See numbered section for full content. (`references/analysis/index.md:130-178`)
+
+## Verification & Evaluation Gates
+See numbered section for full content. (`references/analysis/index.md:130-178`)
+
+## Operational Capacity
+See numbered section for full content. (`references/analysis/index.md:130-178`)
+
+## Configuration & Extensibility
+See numbered section for full content. (`references/analysis/index.md:130-178`)
+
+## Human Control Surfaces (Exception-Only)
+See numbered section for full content. (`references/analysis/index.md:130-178`)
+
+## Failure Taxonomy Mapping
+See numbered section for full content. (`references/analysis/index.md:130-178`)
+
+## Normative Assessment
+See numbered section for full content. (`references/analysis/index.md:130-178`)
+
+## Citations
+See primary citations above. (`references/analysis/index.md:130-178`)

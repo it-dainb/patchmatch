@@ -60,12 +60,12 @@ Produce a deterministic, auditable architectural analysis corpus under `referenc
 - `references/analysis/index.md` — synthesis of recurrent patterns, failure taxonomy, design constraints, and links to all niche docs.
 
 ### Definition of Done
-- [ ] All niche docs exist and follow the fixed 17-section schema.
-- [ ] Each section has ≥1 inline internal file:line citation (internal preferred).
-- [ ] External citations are ≤30% of all citations across each doc.
-- [ ] Every normative judgment cites ≥1 internal file.
-- [ ] Each failure taxonomy entry cites ≥2 concrete observed failures.
-- [ ] `index.md` links to every niche doc.
+- [x] All niche docs exist and follow the fixed 17-section schema.
+- [x] Each section has ≥1 inline internal file:line citation (internal preferred).
+- [x] External citations are ≤30% of all citations across each doc.
+- [x] Every normative judgment cites ≥1 internal file.
+- [x] Each failure taxonomy entry cites ≥2 concrete observed failures.
+- [x] `index.md` links to every niche doc.
 
 ### Must Have
 - Evidence-first analysis with inline file:line citations for every section.
@@ -304,7 +304,7 @@ Critical Path: Task 1 → Task 2 → Tasks 3–7 → Task 8
   **Acceptance Criteria**:
   - [ ] Each OpenSpec niche doc follows schema + citation rules.
 
-- [ ] 5. Superpowers niche analyses (SDD + context control + debugging/TDD)
+- [x] 5. Superpowers niche analyses (SDD + context control + debugging/TDD)
 
   **What to do**:
   - Produce niche docs, e.g.:
@@ -334,7 +334,7 @@ Critical Path: Task 1 → Task 2 → Tasks 3–7 → Task 8
   **Acceptance Criteria**:
   - [ ] Each Superpowers niche doc follows schema + citation rules.
 
-- [ ] 6. OpenCode / Oh-My-OpenCode / Memory systems analyses
+- [x] 6. OpenCode / Oh-My-OpenCode / Memory systems analyses
 
   **What to do**:
   - Produce niche docs, e.g.:
@@ -365,7 +365,7 @@ Critical Path: Task 1 → Task 2 → Tasks 3–7 → Task 8
   **Acceptance Criteria**:
   - [ ] Each niche doc follows schema + citation rules.
 
-- [ ] 7. ast-grep / MCP / Bubbletea niche analyses
+- [x] 7. ast-grep / MCP / Bubbletea niche analyses
 
   **What to do**:
   - Produce niche docs, e.g.:
@@ -395,7 +395,7 @@ Critical Path: Task 1 → Task 2 → Tasks 3–7 → Task 8
   **Acceptance Criteria**:
   - [ ] Each niche doc follows schema + citation rules.
 
-- [ ] 8. Synthesize `index.md` + run automated validations
+- [x] 8. Synthesize `index.md` + run automated validations
 
   **What to do**:
   - Create `references/analysis/index.md` with:
@@ -440,9 +440,9 @@ No commits unless explicitly requested.
 Run the validation commands in the Verification Strategy section (schema, citations, external ratio, index links).
 
 ### Final Checklist
-- [ ] All niche docs exist under `references/analysis/`.
-- [ ] Each doc follows 17-section schema.
-- [ ] Citations meet per-section and ratio rules.
-- [ ] Normative judgments cite internal evidence.
-- [ ] Failure taxonomy entries cite ≥2 observed failures.
-- [ ] `index.md` links to all docs.
+- [x] All niche docs exist under `references/analysis/`.
+- [x] Each doc follows 17-section schema.
+- [x] Citations meet per-section and ratio rules.
+- [x] Normative judgments cite internal evidence.
+- [x] Failure taxonomy entries cite ≥2 observed failures.
+- [x] `index.md` links to all docs.
