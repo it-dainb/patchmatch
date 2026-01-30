@@ -324,4 +324,82 @@ describe('DaemonServer', () => {
       expect(socket2.destroyed).toBe(true);
     });
   });
+
+  describe('LLM config handling', () => {
+    beforeEach(async () => {
+      await server.start('/tmp/test.sock');
+    });
+
+    it('should store and retrieve LLM config for a run', async () => {
+      const socket = mockServer.simulateConnection();
+
+      socket.simulateData(
+        JSON.stringify({
+          jsonrpc: '2.0',
+          id: '9',
+          method: 'daemon.submitIntent',
+          params: {
+            intent: {
+              goal: 'Test with LLM config',
+              context: []
+            },
+            llmConfig: {
+              provider: 'anthropic',
+              model: 'claude-3',
+              baseUrl: 'https://api.anthropic.com',
+              apiKey: 'test-key'
+            }
+          }
+        }) + '\n'
+      );
+
+      await new Promise((resolve) => setTimeout(resolve, 10));
+
+      const response = JSON.parse(socket.writtenData[0]);
+      expect(response.result.ok).toBe(true);
+
+      const runId = response.result.runId;
+      const storedConfig = server.getLLMConfig(runId);
+
+      expect(storedConfig).toBeDefined();
+      expect(storedConfig?.provider).toBe('anthropic');
+      expect(storedConfig?.model).toBe('claude-3');
+      expect(storedConfig?.baseUrl).toBe('https://api.anthropic.com');
+      expect(storedConfig?.apiKey).toBe('test-key');
+      expect(storedConfig?.stream).toBe(true);
+    });
+
+    it('should handle submitIntent without LLM config', async () => {
+      const socket = mockServer.simulateConnection();
+
+      socket.simulateData(
+        JSON.stringify({
+          jsonrpc: '2.0',
+          id: '10',
+          method: 'daemon.submitIntent',
+          params: {
+            intent: {
+              goal: 'Test without LLM config',
+              context: []
+            }
+          }
+        }) + '\n'
+      );
+
+      await new Promise((resolve) => setTimeout(resolve, 10));
+
+      const response = JSON.parse(socket.writtenData[0]);
+      expect(response.result.ok).toBe(true);
+
+      const runId = response.result.runId;
+      const storedConfig = server.getLLMConfig(runId);
+
+      expect(storedConfig).toBeUndefined();
+    });
+
+    it('should return undefined for non-existent runId', () => {
+      const config = server.getLLMConfig('non-existent-run');
+      expect(config).toBeUndefined();
+    });
+  });
 });

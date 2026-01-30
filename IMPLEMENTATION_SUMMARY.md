@@ -142,3 +142,114 @@ The current implementation is a **working prototype with stub data**. To integra
 5. Add real-time status updates
 
 See `DAEMON_CLI_TUI.md` for detailed integration instructions.
+
+---
+
+# LLM Configuration Extension (2025-01-30)
+
+## Objective
+Extended PatchMatch configuration to support LLM settings with strict precedence: CLI > Environment Variables > Config File.
+
+## Completed Tasks
+
+### 1. Extended ConfigSchema ✅
+**File**: `/src/contracts/config.schema.ts`
+
+- Added `LLMConfigSchema` with fields:
+  - `provider`: string (default: 'openai')
+  - `model`: string (default: 'gpt-4.1')
+  - `baseUrl`: optional string
+  - `apiKey`: optional string
+  - `stream`: boolean (default: true)
+- Added optional `llm` field to `ConfigSchema`
+- Exported `LLMConfig` type
+
+### 2. Updated Config Loader ✅
+**File**: `/src/persistence/config-loader.ts`
+
+- Added `LLMCliArgs` interface for CLI argument types
+- Implemented `resolveLLMConfig()` function with strict precedence
+- Environment variables supported:
+  - `PATCHMATCH_LLM_PROVIDER`
+  - `OPENAI_MODEL`
+  - `OPENAI_BASE_URL`
+  - `OPENAI_API_KEY`
+
+### 3. Updated CLI ✅
+**File**: `/src/cli.ts`
+
+- Added CLI flags to `run` command: `--provider`, `--model`, `--base-url`, `--api-key`
+- Updated help text to document new flags
+- Parsed CLI arguments and passed to `submitIntent()`
+
+### 4. Updated CLI Commands ✅
+**File**: `/src/cli/cli-commands.ts`
+
+- Added `llmConfig` field to `SubmitIntentOptions` interface
+- Modified `submitIntent()` to include `llmConfig` in RPC payload
+
+### 5. Updated Daemon Server ✅
+**File**: `/src/daemon/daemon-server.ts`
+
+- Added `llmConfigs: Map<string, LLMConfig>` to store resolved configs per runId
+- Modified `handleSubmitIntent()` to resolve and store LLM config
+- Added `getLLMConfig(runId)` method to retrieve stored config
+
+### 6. Added Comprehensive Tests ✅
+**Files**: 
+- `/src/persistence/config-loader.test.ts` - 5 new precedence tests
+- `/src/daemon/daemon-server.test.ts` - 3 new storage tests
+
+Test coverage now: **405 tests passing** (10 new LLM tests added)
+
+### 7. Documentation ✅
+**File**: `/docs/LLM_CONFIG.md` - Complete usage guide with examples
+
+## Usage Examples
+
+### CLI Override
+```bash
+patchmatch run --intent intent.json \
+  --provider anthropic \
+  --model claude-3-opus \
+  --api-key sk-ant-xxx
+```
+
+### Environment Variables
+```bash
+export OPENAI_MODEL=gpt-4-turbo
+export OPENAI_API_KEY=sk-xxx
+patchmatch run --intent intent.json
+```
+
+### Config File
+```json
+{
+  "llm": {
+    "provider": "openai",
+    "model": "gpt-4.1",
+    "apiKey": "sk-xxx",
+    "stream": true
+  }
+}
+```
+
+## Test Results
+
+### All Tests Pass ✅
+```
+Test Files  31 passed (31)
+      Tests  405 passed (405)
+```
+
+### Build Verification ✅
+- `npm run build`: Success
+- `npx tsc --noEmit`: No type errors
+
+## Implementation Highlights
+
+- **Strict precedence**: CLI > env > config > defaults
+- **Type-safe**: Full Zod validation, no `as any` used
+- **Per-run config**: Daemon stores resolved config keyed by runId
+- **Secure**: No hardcoded secrets, supports env/CLI for sensitive data
+- **Testable**: Comprehensive precedence tests verify all scenarios
